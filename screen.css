@@ -158,27 +158,6 @@ button {
 }
 .draw:focus-visible { outline: 2px solid #b1f4ff; outline-offset: 4px; }
 .draw:active { transform: scale(.975); background-color: rgb(255 255 255 / 22%); }
-.playback { z-index: 1; inset: 0; cursor: default; }
-.playback:focus-visible { outline: 2px solid #b1f4ff; outline-offset: -3px; }
-.playback[data-paused] { cursor: pointer; }
-.playback[data-paused]::after {
-  content: "";
-  position: absolute;
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  border: 1px solid #eaf8fa70;
-  background: #14263155;
-  backdrop-filter: blur(8px);
-}
-.playback[data-paused]::before {
-  content: "";
-  z-index: 1;
-  border-left: 16px solid white;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  transform: translateX(2px);
-}
 @media (prefers-reduced-motion: reduce) {
   .draw { transition: none; }
   .draw:active { transform: none; }

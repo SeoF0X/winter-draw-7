@@ -1,21 +1,6 @@
 (() => {
-  const video = document.querySelector('#portrait');
-  const playback = document.querySelector('.playback');
   const draw = document.querySelector('.draw');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-  function syncPlayback() {
-    playback.toggleAttribute('data-paused', video.paused);
-    playback.setAttribute('aria-label', video.paused ? '배경 영상 재생' : '배경 영상 일시 정지');
-  }
-  function play() {
-    video.play().catch(syncPlayback);
-  }
-  video.muted = true;
-  video.addEventListener('playing', syncPlayback);
-  video.addEventListener('pause', syncPlayback);
-  playback.addEventListener('click', () => video.paused ? play() : video.pause());
-  play();
 
   let feedback;
   draw.addEventListener('click', () => {
