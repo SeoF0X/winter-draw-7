@@ -1,0 +1,256 @@
+/* Design space is the picker's 393 × 852 viewport. The sky stays in place. */
+.gallery, .composer { position: absolute; inset: 0; }
+.chosen-photo {
+  position: absolute;
+  pointer-events: none;
+  left: calc(21 * var(--x));
+  top: calc(161 * var(--y));
+  width: calc(356 * var(--x));
+  height: calc(80 * var(--y));
+  border-radius: calc(24 * var(--x));
+  overflow: hidden;
+  overflow: clip;
+  z-index: 1;
+}
+.chosen-photo img {
+  position: absolute;
+  left: 0;
+  width: calc(357 * var(--x));
+  height: auto;
+  top: calc(-1 * var(--crop) * var(--y));
+  object-fit: cover;
+}
+/* Each portrait has its own vertical focal point in the 80pt mask. */
+.chosen-photo .card-blue { --crop: 128; height: calc(476 * var(--y)); }
+.chosen-photo .card-base { --crop: 170; }
+.chosen-photo .card-suit { --crop: 72; }
+.chosen-photo .card-knit { --crop: 141; }
+.chosen-photo .card-shirt { --crop: 182; }
+.chosen-photo .card-coral { --crop: 189; }
+.chosen-photo .card-stage { --crop: 144; }
+.composer { color-scheme: light; }
+.composer .picker-back::before { content: ""; position: absolute; inset: -9px; }
+#sign-title {
+  position: absolute;
+  top: calc(108 * var(--y));
+  left: calc(21 * var(--x));
+  margin: 0;
+  outline: none;
+  font-size: calc(25.875 * var(--x));
+  font-weight: 700;
+  line-height: calc(29 * var(--y));
+  white-space: nowrap;
+}
+.sign-label {
+  position: absolute;
+  left: calc(35 * var(--x));
+  top: calc(259 * var(--y));
+  font-weight: 500;
+  line-height: calc(24 * var(--y));
+  font-size: calc(20 * var(--x));
+  cursor: text;
+}
+.sign-label[for=message] { top: calc(357 * var(--y)); font-size: calc(21.6 * var(--x)); }
+.sign-field {
+  position: absolute;
+  width: calc(320 * var(--x));
+  border-radius: calc(16 * var(--x));
+  overflow: hidden;
+  background: white;
+  cursor: text;
+}
+.to-field {
+  top: calc(290 * var(--y));
+  left: calc(36 * var(--x));
+  height: calc(48 * var(--y));
+}
+.message-field {
+  top: calc(387 * var(--y));
+  left: calc(37 * var(--x));
+  height: calc(96 * var(--y));
+}
+.sign-field input, .sign-field textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 calc(64 * var(--x)) 0 calc(14 * var(--x));
+  border: none;
+  outline: none;
+  resize: none;
+  appearance: none;
+  background: transparent;
+  color: #101010;
+  caret-color: #007aff;
+  user-select: text;
+  -webkit-user-select: text;
+  font: inherit;
+  font-size: max(16px, calc(16 * var(--x)));
+  line-height: calc(22 * var(--y));
+}
+.sign-field textarea {
+  padding: calc(12 * var(--y)) calc(14 * var(--x)) calc(5 * var(--y));
+  height: calc(69 * var(--y));
+  overflow-wrap: anywhere;
+}
+.sign-field output {
+  position: absolute;
+  right: calc(14 * var(--x));
+  top: calc(13 * var(--y));
+  height: calc(21 * var(--y));
+  line-height: calc(21 * var(--y));
+  font-size: calc(12 * var(--x));
+  letter-spacing: -.003em;
+  font-variant-numeric: tabular-nums;
+  color: #737373;
+  pointer-events: none;
+}
+.message-field output { top: calc(67 * var(--y)); }
+.composer { --rise: 310ms cubic-bezier(.22,.78,.25,1); }
+.finish-card { bottom: calc(30 * var(--y)); transition: bottom var(--rise), background-color .15s; }
+.composer.is-typing .finish-card { bottom: calc(301 * var(--y)); }
+button.pick-photo:enabled:active { background-color: #292929; }
+.keyboard {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: calc(291 * var(--y));
+  background: linear-gradient(115deg,#c9d1df,#d4d3de 83%,#d2d5de 100%);
+  transform: translateY(101%);
+  transition: transform var(--rise);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+.composer.is-typing .keyboard { transform: translateY(0); }
+.key-layout { position: absolute; inset: 0; }
+.key-row {
+  position: absolute;
+  display: flex;
+  gap: calc(6 * var(--x));
+}
+.row-one { top: calc(8 * var(--y)); inset-inline: calc(3 * var(--x)); }
+.row-two { top: calc(62 * var(--y)); inset-inline: calc(23 * var(--x)); }
+.row-three { top: calc(116 * var(--y)); inset-inline: calc(62 * var(--x)); }
+.keyboard button {
+  font: inherit;
+  font-size: calc(16 * var(--x));
+  letter-spacing: -.019em;
+  border-radius: calc(4.6 * var(--x));
+  color: #000;
+  background-color: white;
+  box-shadow: 0 1px 0 #0005;
+  height: calc(42 * var(--y));
+}
+.key-row button {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: calc(25 * var(--x));
+  line-height: 1;
+  letter-spacing: normal;
+  padding-bottom: calc(5 * var(--y));
+}
+.key-row button::before { content: ""; position: absolute; inset: calc(-5 * var(--y)) calc(-3 * var(--x)); }
+.keyboard[data-mode=ko] .key-row button, .keyboard[data-mode=emoji] .key-row button {
+  font-size: calc(21 * var(--x));
+  padding-bottom: 0;
+}
+.keyboard .key-alt { background-color: #aab5c5; }
+.keyboard .delete, .keyboard .enter { background-color: #b0b2c4; }
+.keyboard .shift, .keyboard .delete {
+  top: calc(116 * var(--y));
+  width: calc(44 * var(--x));
+}
+.keyboard .shift, .keyboard .switch { left: calc(3 * var(--x)); }
+.keyboard .delete, .keyboard .enter { right: calc(3 * var(--x)); }
+/* Use only the three SF symbol regions from the exported Figma component. */
+.keyboard .shift, .keyboard .delete, .mic {
+  background-image: url("special-keys.png");
+  background-size: calc(393 * var(--x)) calc(291 * var(--y));
+  background-repeat: no-repeat;
+}
+.keyboard .shift { background-position: calc(-3 * var(--x)) calc(-116 * var(--y)); }
+.keyboard .delete { background-position: calc(-346 * var(--x)) calc(-116 * var(--y)); }
+.keyboard .shift[aria-pressed=true] { filter: brightness(1.4); }
+.keyboard .space, .keyboard .switch, .keyboard .enter {
+  top: calc(170 * var(--y));
+  width: calc(92 * var(--x));
+}
+.keyboard .space { left: calc(101 * var(--x)); width: calc(191 * var(--x)); }
+.keyboard .emoji, .keyboard .home-line {
+  background: none;
+  box-shadow: none;
+  width: calc(50 * var(--x));
+  left: calc(8.46 * var(--x));
+  top: calc(229.46 * var(--y));
+}
+.keyboard .emoji img { width: calc(26.92 * var(--x)); height: auto; }
+.mic {
+  position: absolute;
+  left: calc(346 * var(--x));
+  top: calc(237 * var(--y));
+  width: calc(27 * var(--x));
+  height: calc(32 * var(--y));
+  background-position: calc(-346 * var(--x)) calc(-237 * var(--y));
+}
+.keyboard .home-line {
+  left: calc(127 * var(--x));
+  top: auto;
+  bottom: 0;
+  height: calc(34 * var(--y));
+  width: calc(139 * var(--x));
+}
+.home-line::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(8 * var(--y));
+  height: calc(5 * var(--y));
+  background: #000;
+  border-radius: 100px;
+}
+.keyboard button:enabled:active { filter: brightness(.84); background-color: #dce0e7; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .composer .keyboard, .composer .finish-card { transition: none; }
+}
+
+/* 7819:30086 · the photograph and the paper-free ink remain separate. */
+.finished {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: clip;
+  background: #000;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.finished-photo, .finished-photo img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  pointer-events: none;
+}
+.finished-photo { left: 0; right: 0; }
+.finished-photo img { object-fit: cover; }
+.autograph {
+  position: absolute;
+  left: calc(100% * 160 / 393);
+  top: calc(100% * 578 / 852);
+  width: calc(100% * 217 / 393);
+  height: calc(100% * 154.504 / 852);
+  pointer-events: none;
+  /* A small pen-edge highlight keeps the message legible on patterned clothes.
+     The actual ink bitmap is monochrome and transparent outside the strokes. */
+  filter: drop-shadow(0 0 .16cqw var(--edge)) drop-shadow(0 0 .28cqw var(--edge));
+}
+.autograph[data-ink="#000"] { --edge: rgb(255 255 255 / 72%); }
+.autograph[data-ink="#fff"] { --edge: rgb(0 0 0 / 64%); }
+.finish-error {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(99 * var(--y));
+  font-size: calc(14 * var(--x));
+  text-align: center;
+  color: #992242;
+}

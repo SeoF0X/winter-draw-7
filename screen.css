@@ -144,6 +144,8 @@ button {
   bottom: max(calc(100% * 30 / 852), env(safe-area-inset-bottom, 0px));
   height: calc(100% * 52 / 852);
   min-height: min(44px, 9%);
+}
+.draw, .result-actions button, .pick-photo {
   padding-right: 1px;
   border-radius: 100px;
   border: 1px solid white;
@@ -156,9 +158,312 @@ button {
   white-space: nowrap;
   transition: transform .13s ease-out, background-color .16s ease-out;
 }
-.draw:focus-visible { outline: 2px solid #b1f4ff; outline-offset: 4px; }
-.draw:active { transform: scale(.975); background-color: rgb(255 255 255 / 22%); }
+button:focus-visible { outline: 2px solid #b1f4ff; outline-offset: 4px; }
+button:enabled:active { transform: scale(.975); background-color: rgb(255 255 255 / 22%); }
+button:disabled { cursor: default; pointer-events: none; -webkit-text-fill-color: currentColor; }
 @media (prefers-reduced-motion: reduce) {
-  .draw { transition: none; }
-  .draw:active { transform: none; }
+  .draw, .result-actions button { transition: none; }
+  button:enabled:active { transform: none; }
+}
+
+/* Keep the two moving layers passive. Only the visible controls receive taps. */
+.draw-scene, .reveal, .film, .screen-dim, .result, .result-art, .result-ui, #fall {
+  position: absolute;
+  inset: 0;
+}
+.reveal {
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.film { opacity: 0; background: #000; }
+/* A fixed gradient over every frame, including the final white wash.
+   Only the live controls sit above it. */
+.screen-dim { z-index: 4; pointer-events: none; opacity: 0; }
+.reveal:not([inert]) .get-card:enabled { pointer-events: auto; }
+#fall {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.result { visibility: hidden; background: white; overflow: hidden; }
+.result-art { background: #1e222b; overflow: hidden; }
+.result-art, .result-ui { opacity: 0; }
+[data-scene="photo"] .result,
+[data-scene="result"] .result,
+[data-scene="return"] .result { visibility: visible; }
+[data-scene="photo"] #fall,
+[data-scene="result"] #fall,
+[data-scene="return"] #fall { visibility: hidden; }
+
+/* Figma 7818:47070. The lower 25.46% of the photo goes from sharp to soft. */
+.result-photo {
+  position: absolute;
+  left: calc(-28 / 393 * 100%);
+  top: calc(26 / 852 * 100%);
+  width: calc(449 / 393 * 100%);
+  height: calc(799 / 852 * 100%);
+}
+.result-photo img, .result-photo::before, .result-photo::after, .photo-soft {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.result-photo img { z-index: 1; }
+.result-photo::before, .result-photo::after, .photo-soft {
+  content: "";
+  background: url("result-photo.jpg") center / cover no-repeat;
+}
+.result-photo::before { filter: blur(5.09cqw); clip-path: inset(67% 0 -12%); }
+@supports (mask-image: linear-gradient(#000, transparent)) or (-webkit-mask-image: linear-gradient(#000, transparent)) {
+  .result-photo img {
+    z-index: 3;
+    --ramp: linear-gradient(#000 74.54%, transparent 79.63%);
+  }
+  .photo-soft {
+    z-index: 2;
+    filter: blur(1.02cqw);
+    --ramp: linear-gradient(transparent 71%, #000 74%, #000 79.63%, transparent 87.27%);
+  }
+  .result-photo::after {
+    z-index: 1;
+    filter: blur(2.545cqw);
+    --ramp: linear-gradient(transparent 71%, #000 74%, #000 87.27%, transparent 100%);
+  }
+  .result-photo img, .result-photo::after, .photo-soft {
+    -webkit-mask-image: var(--ramp);
+    mask-image: var(--ramp);
+  }
+}
+.result-dim {
+  position: absolute;
+  inset-inline: 0;
+  background: linear-gradient(to bottom, transparent, #0009 71.801%, #000c 134.54%);
+}
+.result-top { top: 0; height: calc(100% * 250 / 852); transform: rotate(180deg); }
+.result-bottom { bottom: 0; height: calc(100% * 165 / 852); }
+.result-ui { color: #fff; z-index: 5; }
+.close {
+  top: max(calc(100% * 38 / 852), env(safe-area-inset-top, 0px));
+  right: calc(100% * 19 / 393);
+  width: calc(100% * 72 / 393);
+  height: calc(100% * 32 / 852);
+  padding: 1px 1px 0 0;
+  border: 1px solid currentColor;
+  border-radius: 200px;
+  color: #fff;
+  font: 400 clamp(11px, 3.0534cqw, 13px)/1.2 Inter, sans-serif;
+  opacity: .6;
+}
+.close::before { content: ""; position: absolute; inset: -6px; }
+.result-actions {
+  position: absolute;
+  inset-inline: calc(100% * 16 / 393);
+  bottom: max(calc(100% * 30 / 852), env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 126fr 227fr;
+  column-gap: calc(100% * 8 / 361);
+  height: calc(100% * 52 / 852);
+  min-height: min(44px, 9%);
+}
+.result-actions button { position: relative; min-width: 0; }
+.save { opacity: .5; }
+
+/* Coordinates use the same 393 × 852 artboard as the draw scene. */
+.invite-layer, .picker {
+  --x: calc(100cqw / 393);
+  --y: calc(100cqh / 852);
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.invite-layer:not([hidden]) { display: grid; place-items: center; }
+.invite {
+  width: calc(361 * var(--x));
+  padding: calc(28 * var(--x)) calc(20 * var(--x)) calc(20 * var(--x));
+  border-radius: calc(26 * var(--x));
+  background: white;
+  box-shadow: 0 3px 6px #0000001a, 0 0 6px #0000000d;
+  text-align: center;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.invite-body h2 {
+  margin: 0;
+  color: #001e0d;
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, "Apple SD Gothic Neo", sans-serif;
+  font-size: calc(21 * var(--x));
+  font-weight: 700;
+  letter-spacing: -.006em;
+  line-height: calc(32 * var(--x));
+}
+.invite-body p {
+  display: grid;
+  place-content: center;
+  margin: calc(4 * var(--x)) auto 0;
+  width: calc(285 * var(--x));
+  height: calc(81 * var(--x));
+  font-size: calc(16 * var(--x));
+  letter-spacing: -.02em;
+  font-weight: 500;
+  line-height: calc(20 * var(--x));
+  color: #8c8c8c;
+}
+.invite-actions {
+  display: grid;
+  grid-template-columns: 114fr 199fr;
+  gap: calc(8 * var(--x));
+  height: calc(48 * var(--x));
+  margin-top: calc(24 * var(--x));
+}
+.invite-actions button {
+  position: relative;
+  font: inherit;
+  font-size: calc(15.75 * var(--x));
+  font-weight: 600;
+  letter-spacing: -.02em;
+  border-radius: 100px;
+  line-height: calc(20 * var(--x));
+}
+.later { background: #f0f0f0; color: #737373; }
+.get-card { background: #191919; color: white; transition: transform .12s, background-color .12s; }
+.get-card:enabled:active { background: #373737; }
+.get-card:focus-visible { outline-color: #81347b; }
+
+/* The picker fades in as a single opaque page above the still-open dialog. */
+.picker {
+  background: white;
+  color: #000;
+  /* Crop the oversized sky without creating a scrollable, anchored page. */
+  overflow: hidden;
+  overflow: clip;
+  overflow-anchor: none;
+  opacity: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.picker img { display: block; pointer-events: none; -webkit-user-drag: none; }
+.picker-bg {
+  position: absolute;
+  left: calc(-51 * var(--x));
+  top: calc(-7 * var(--y));
+  width: calc(491 * var(--x));
+  height: calc(872 * var(--y));
+  object-fit: cover;
+  opacity: .6;
+}
+.picker-header { position: relative; height: calc(110 * var(--y)); }
+.status {
+  display: flex;
+  justify-content: space-between;
+  height: calc(54 * var(--y));
+}
+.status span {
+  width: calc(140.5 * var(--x));
+  padding-top: calc(18.34 * var(--y));
+  text-align: center;
+  font-size: calc(17 * var(--x));
+  font-weight: 590;
+  line-height: calc(22 * var(--y));
+}
+.status img { width: calc(140.5 * var(--x)); height: auto; }
+.picker-back {
+  left: calc(16 * var(--x));
+  top: calc(70 * var(--y));
+  width: calc(24 * var(--x));
+}
+.picker-back img { width: inherit; height: auto; }
+#picker-title {
+  position: absolute;
+  left: calc(21 * var(--x));
+  top: calc(108 * var(--y));
+  margin: 0;
+  font-size: calc(25.875 * var(--x));
+  font-weight: 700;
+  line-height: calc(29 * var(--y));
+  white-space: nowrap;
+}
+.carousel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(260 * var(--y));
+  height: calc(440 * var(--y));
+  overflow: clip;
+  cursor: grab;
+  /* Keep single-finger drags on the photos, including slightly diagonal starts. */
+  touch-action: none;
+  touch-action: pinch-zoom;
+  overscroll-behavior-x: contain;
+  -webkit-touch-callout: none;
+  outline: none;
+}
+.carousel:active { cursor: grabbing; }
+.carousel:focus-visible { outline: 2px solid #9b317d; outline-offset: -2px; }
+.card-strip {
+  position: absolute;
+  left: calc(68 * var(--x));
+  display: flex;
+  gap: calc(20 * var(--x));
+  height: 100%;
+  width: max-content;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.card-strip li {
+  position: relative;
+  width: calc(260 * var(--x));
+  height: 100%;
+  border-radius: calc(24 * var(--x));
+  overflow: hidden;
+}
+.card-strip li:not([aria-current]) {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.card-strip img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card-strip .card-base { width: 100.44%; height: 102.73%; left: -.03%; object-fit: fill; }
+.card-strip .card-blue { width: calc(330 * var(--x)); left: calc(-35 * var(--x)); }
+.card-strip .card-suit { width: calc(268 * var(--x)); left: calc(-4 * var(--x)); }
+.card-strip .card-knit, .card-strip .card-shirt { height: 105%; top: -2.5%; }
+.card-strip .card-coral { height: calc(464 * var(--y)); top: calc(-12 * var(--y)); }
+.card-strip .card-stage { width: calc(293 * var(--x)); left: calc(-16 * var(--x)); }
+.card-marker {
+  position: absolute;
+  left: calc(107 * var(--x));
+  top: calc(708 * var(--y));
+  height: calc(3 * var(--y));
+  width: calc(180 * var(--x));
+  border-radius: 100px;
+  background: #ec65ce;
+  opacity: .8;
+}
+.carousel:focus-visible + .card-marker { background: #a30a7f; opacity: 1; }
+.pick-photo {
+  height: calc(52 * var(--y));
+  inset-inline: calc(16 * var(--x));
+  bottom: max(calc(30 * var(--y)), env(safe-area-inset-bottom, 0px));
+  background: #0f0f0f;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

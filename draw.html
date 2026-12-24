@@ -7,30 +7,195 @@
   <meta name="robots" content="noindex,nofollow">
   <title>Stray Kids · 오늘의 최애 뽑기</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="screen.css?v=2">
-  <script defer src="screen.js?v=2"></script>
+  <link rel="stylesheet" href="screen.css?v=8">
+  <link rel="stylesheet" href="sign.css?v=4">
+  <script defer src="screen.js?v=10"></script>
+  <script defer src="handwriting.js?v=2"></script>
+  <script defer src="pen.js?v=1"></script>
+  <script defer src="autograph.js?v=3"></script>
+  <script defer src="sign.js?v=8"></script>
 </head>
 <body>
-  <main class="screen" data-node-id="7819:12989" aria-label="오늘의 최애 뽑기">
-    <video id="portrait" inert aria-hidden="true" width="402" height="874"
-           autoplay muted loop playsinline preload="auto" disablepictureinpicture
-           src="portrait.mp4"></video>
-    <div class="shade top" aria-hidden="true" data-node-id="7819:13016"></div>
-    <div class="shade bottom" aria-hidden="true" data-node-id="7819:13015"></div>
-    <img class="signature" alt="Stray Kids" src="stray-kids.png"
-         width="377" height="194" draggable="false" data-node-id="7819:12996">
-    <section class="season" aria-labelledby="season-label">
-      <div class="season-label" id="season-label" lang="en" data-node-id="7819:13062">
-        <span data-node-id="7819:13063">Season Winter 7</span>
+  <main class="screen" aria-label="오늘의 최애 뽑기" data-scene="draw">
+    <div class="draw-scene" data-node-id="7819:12989">
+      <video id="portrait" inert aria-hidden="true" width="402" height="874"
+             autoplay muted loop playsinline preload="auto" disablepictureinpicture
+             src="portrait.mp4"></video>
+      <div class="shade top" aria-hidden="true" data-node-id="7819:13016"></div>
+      <div class="shade bottom" aria-hidden="true" data-node-id="7819:13015"></div>
+      <img class="signature" alt="Stray Kids" src="stray-kids.png"
+           width="377" height="194" draggable="false" data-node-id="7819:12996">
+      <section class="season" aria-labelledby="season-label">
+        <div class="season-label" id="season-label" lang="en" data-node-id="7819:13062">
+          <span data-node-id="7819:13063">Season Winter 7</span>
+        </div>
+        <ol class="steps" aria-label="시즌 진행 단계" data-node-id="7819:13032">
+          <li>5</li><li>10</li><li>15</li><li aria-current="step">20</li><li>30</li>
+        </ol>
+        <div class="track" data-node-id="7819:13053">
+          <img src="progress.svg" alt="다섯 단계 중 네 번째까지 달성" draggable="false">
+        </div>
+      </section>
+      <button class="draw" type="button" data-node-id="7819:13000">오늘의 최애 뽑기</button>
+    </div>
+    <div class="reveal" inert>
+      <div class="film" aria-hidden="true" inert>
+        <video id="fall" width="402" height="874" muted playsinline disablepictureinpicture
+               preload="auto" src="fall.mp4?v=7"></video>
       </div>
-      <ol class="steps" aria-label="시즌 진행 단계" data-node-id="7819:13032">
-        <li>5</li><li>10</li><li>15</li><li aria-current="step">20</li><li>30</li>
-      </ol>
-      <div class="track" data-node-id="7819:13053">
-        <img src="progress.svg" alt="다섯 단계 중 네 번째까지 달성" draggable="false">
+      <div class="screen-dim" aria-hidden="true">
+        <div class="result-dim result-top" data-node-id="7819:30082"></div>
+        <div class="result-dim result-bottom" data-node-id="7819:30084"></div>
+      </div>
+      <section class="result" data-node-id="7818:47069" aria-label="오늘의 최애 뽑기 결과">
+        <div class="result-art">
+          <div class="result-photo" data-node-id="7818:47070">
+            <img src="result-photo.jpg" width="673" height="1200" draggable="false" alt="오늘의 최애 포토카드">
+            <div class="photo-soft" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="result-ui" inert>
+          <button class="close" type="button" data-node-id="7819:30121" disabled>닫기</button>
+          <section class="season" aria-labelledby="result-season">
+            <div class="season-label" id="result-season" lang="en" data-node-id="7819:54153">
+              <span>Season Winter 7</span>
+            </div>
+            <ol class="steps" aria-label="시즌 진행 단계" data-node-id="7819:54132">
+              <li>5</li><li>10</li><li>15</li><li>20</li><li aria-current="step">30</li>
+            </ol>
+            <div class="track" data-node-id="7819:54138">
+              <img src="result-progress.svg" alt="다섯 단계 달성" draggable="false">
+            </div>
+          </section>
+          <div class="result-actions">
+            <button class="save" type="button" data-node-id="7819:30107" disabled>저장하기</button>
+            <button class="apply" type="button" data-node-id="7819:30099" disabled>배경화면에 적용하기</button>
+          </div>
+        </div>
+        <div class="invite-layer" hidden>
+          <div class="invite" role="dialog" aria-modal="true" aria-labelledby="invite-title"
+               aria-describedby="invite-copy" data-node-id="7819:54156" data-name="comp.ait.popover.action">
+            <div class="invite-body" data-node-id="7819:54157">
+              <h2 id="invite-title" data-node-id="7819:54158">사인카드를 받을 준비가 되었어요!</h2>
+              <p id="invite-copy" data-node-id="7819:54163">최애 카드를 고른 후 &nbsp;문구를 작성해주면<br>최애가 당신을 위한 사인을 남겨줄거에요.</p>
+            </div>
+            <div class="invite-actions" data-node-id="7819:54164">
+              <button class="later" type="button" data-node-id="7819:54165" disabled>다음에 하기</button>
+              <button class="get-card" type="button" data-node-id="7819:54169" aria-controls="picker">카드 받기</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="picker" id="picker" data-node-id="7819:30124" aria-labelledby="picker-title" hidden inert>
+      <img class="picker-bg" data-node-id="7819:30153" src="picker-sky.jpg" alt="" draggable="false">
+      <div class="gallery">
+      <header class="picker-header" data-node-id="7819:30776">
+        <div aria-hidden="true" class="status" data-node-id="7819:30777">
+          <span>9:41</span>
+          <img src="picker-status.svg" alt="" draggable="false" data-node-id="I7819:30777;625:22936">
+        </div>
+        <button type="button" class="picker-back" aria-label="뒤로" data-node-id="7819:30778" disabled>
+          <img src="picker-back.svg" alt="" draggable="false" data-node-id="4850:8903">
+        </button>
+      </header>
+      <h1 id="picker-title" data-node-id="7819:30152">가장 마음에 드는<br>최애의 사진을 골라주세요.</h1>
+      <div class="carousel" role="region" aria-roledescription="사진 슬라이드" aria-label="최애 사진"
+           aria-describedby="photo-status" tabindex="0">
+        <ol class="card-strip" data-node-id="7819:30824" data-name="Frame 2147245863">
+          <li data-node-id="7819:30821" aria-current="true">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30822" alt="흰 니트를 입고 팔에 기댄 모습" draggable="false">
+          </li>
+          <li data-node-id="7819:30803">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30804" alt="" draggable="false">
+            <img class="card-blue" src="card-blue.jpg" data-node-id="7819:30145" alt="파란 후드 차림의 무대 사진" draggable="false">
+          </li>
+          <li data-node-id="7819:30806">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30807" alt="" draggable="false">
+            <img class="card-suit" src="card-suit.jpg" data-node-id="7819:30146" alt="검은 재킷을 입고 손을 내민 모습" draggable="false">
+          </li>
+          <li data-node-id="7819:30809">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30810" alt="" draggable="false">
+            <img class="card-knit" src="card-cream.jpg" data-node-id="7819:30148" alt="흰 스웨터를 입고 만든 손하트" draggable="false">
+          </li>
+          <li data-node-id="7819:30812">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30813" alt="" draggable="false">
+            <img class="card-shirt" src="card-shirt.png" data-node-id="7819:30150" alt="흰 티셔츠 차림의 실내 사진" draggable="false">
+          </li>
+          <li data-node-id="7819:30815">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30816" alt="" draggable="false">
+            <img class="card-coral" src="result-photo.jpg" data-node-id="7819:30149" alt="분홍빛 머리와 초록색 조명" draggable="false">
+          </li>
+          <li data-node-id="7819:30818">
+            <img class="card-base" src="card-snow.jpg" data-node-id="7819:30819" alt="" draggable="false">
+            <img class="card-stage" src="card-stage.jpg" data-node-id="7819:30151" alt="흰 의상을 입고 마이크를 든 무대 사진" draggable="false">
+          </li>
+        </ol>
+      </div>
+      <div class="card-marker" data-node-id="7819:30829" aria-hidden="true"></div>
+      <span class="visually-hidden" id="photo-status" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" class="pick-photo" data-node-id="7819:30794" aria-controls="composer">사진 선택</button>
+      </div>
+      <div class="chosen-photo" data-node-id="7819:31524" data-name="Frame 2147245863" hidden></div>
+      <section class="composer" id="composer" data-node-id="7819:31465" aria-labelledby="sign-title" hidden inert>
+        <header class="picker-header" data-node-id="7819:31468">
+          <div aria-hidden="true" class="status" data-node-id="7819:31469">
+            <span>9:41</span>
+            <img src="sign-status.svg" alt="" draggable="false">
+          </div>
+          <button type="button" class="picker-back" aria-label="사진 선택으로 돌아가기">
+            <img src="picker-back.svg" alt="" draggable="false">
+          </button>
+        </header>
+        <h1 id="sign-title" data-node-id="7819:31467" tabindex="-1">사인 받을 문구를 작성해주세요.</h1>
+        <label class="sign-label" for="recipient" data-node-id="7819:31528">To.</label>
+        <div class="sign-field to-field" data-name="Frame 2147245864" data-node-id="7819:31532">
+          <input type="text" id="recipient" inputmode="none" autocomplete="off" autocapitalize="off"
+                 spellcheck="false" autocorrect="off" data-bytes="20" aria-describedby="to-bytes">
+          <output for="recipient" id="to-bytes" data-node-id="7819:54017">0/20</output>
+        </div>
+        <label class="sign-label" for="message" data-node-id="7819:31530">최애의 한마디</label>
+        <div class="sign-field message-field" data-name="Frame 2147245865" data-node-id="7819:31533">
+          <textarea id="message" inputmode="none" autocomplete="off" autocapitalize="off"
+                    spellcheck="false" autocorrect="off" data-bytes="40" aria-describedby="message-bytes"></textarea>
+          <output for="message" id="message-bytes" data-node-id="7819:54013">0/40</output>
+        </div>
+        <button type="button" class="pick-photo finish-card" data-node-id="7819:31471" aria-controls="finished">포토카드 완성하기</button>
+        <p class="finish-error" role="alert" hidden>카드를 만들지 못했어요. 다시 시도해 주세요.</p>
+        <div class="keyboard" data-node-id="7819:53240" data-screen-id="7819:53971" role="group" aria-label="화면 키보드" inert>
+          <div class="key-layout" data-node-id="7819:53241">
+            <div class="key-row row-one"></div>
+            <div class="key-row row-two"></div>
+            <div class="key-row row-three"></div>
+            <button class="key-alt shift" type="button" data-fn="shift" aria-label="Shift" aria-pressed="false" tabindex="-1"></button>
+            <button class="key-alt delete" type="button" data-fn="delete" aria-label="지우기" tabindex="-1"></button>
+            <button class="key-alt switch" type="button" data-fn="switch" tabindex="-1">ABC</button>
+            <button class="space" type="button" data-fn="space" tabindex="-1">space</button>
+            <button class="key-alt enter" type="button" data-fn="return" tabindex="-1">return</button>
+            <button class="emoji" type="button" data-fn="emoji" aria-label="이모지" tabindex="-1">
+              <img src="key-emoji.svg" alt="" draggable="false">
+            </button>
+            <span class="mic" aria-hidden="true"></span>
+            <button type="button" data-fn="hide" class="home-line" aria-label="키보드 내리기" tabindex="-1"></button>
+          </div>
+        </div>
+      </section>
+    </section>
+    <svg class="pen-guide" width="1" height="1" style="position:absolute;opacity:0;pointer-events:none" aria-hidden="true"><path fill="none"/></svg>
+    <section class="finished" id="finished" data-node-id="7819:30086" aria-label="완성된 포토카드" tabindex="-1" hidden inert>
+      <div class="finished-photo" data-node-id="7819:54801"></div>
+      <div class="result-dim result-top" data-node-id="7819:30096" aria-hidden="true"></div>
+      <div class="result-dim result-bottom" data-node-id="7819:30097" aria-hidden="true"></div>
+      <img class="ink-source" src="autograph.png" alt="" width="434" height="309" hidden>
+      <img class="hand-source" src="handwriting.jpg" alt="" width="581" height="414" hidden>
+      <canvas class="autograph" width="868" height="618" role="img" aria-label="사인"
+              data-node-id="7818:79405" data-name="Group 2117906089"></canvas>
+      <button class="close" type="button" data-node-id="7819:54805" disabled>닫기</button>
+      <div class="result-actions">
+        <button class="save" type="button" data-node-id="7819:54804" disabled>저장하기</button>
+        <button class="apply" type="button" data-node-id="7819:54803" disabled>배경화면에 적용하기</button>
       </div>
     </section>
-    <button class="draw" type="button" data-node-id="7819:13000">오늘의 최애 뽑기</button>
   </main>
 </body>
 </html>
