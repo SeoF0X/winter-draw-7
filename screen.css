@@ -1,0 +1,185 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("inter-latin-400-normal.woff2") format("woff2");
+}
+:root {
+  color-scheme: dark;
+  --gray150: #fcfcfc;
+  --surround: #0a1017;
+  /* Ease into the portrait with a broad, feathered midnight tint. */
+  --falloff:
+    rgb(3 12 24 / 79%)   0%,
+    rgb(3 12 24 / 77.5%) 10%,
+    rgb(3 12 24 / 73%)   20%,
+    rgb(3 12 24 / 65.5%) 30%,
+    rgb(3 12 24 / 55%)   40%,
+    rgb(3 12 24 / 42.5%) 50%,
+    rgb(3 12 24 / 29%)   60%,
+    rgb(3 12 24 / 16.5%) 70%,
+    rgb(3 12 24 / 7%)    80%,
+    rgb(3 12 24 / 1.5%)  90%,
+    rgb(3 12 24 / 0%)   100%;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--surround);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo",
+               "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+.screen {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: size;
+  width: min(100vw, 402px, 45.99542vh);
+  width: min(100vw, 402px, 45.99542dvh);
+  aspect-ratio: 402 / 874;
+  background: #245d73;
+}
+/* On a phone with the design aspect ratio, use the whole available screen. */
+@media (min-aspect-ratio: 459/1000) and (max-aspect-ratio: 463/1000) and (max-width: 440px) {
+  .screen { width: 100vw; height: 100vh; height: 100dvh; }
+}
+#portrait, .shade, .signature {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+#portrait { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shade { left: 0; right: 0; }
+.top {
+  top: 0;
+  height: 44%;
+  background: radial-gradient(ellipse 135% 100% at 50% 0%, var(--falloff));
+}
+.bottom {
+  bottom: 0;
+  height: 48.5%;
+  background: radial-gradient(ellipse 158% 100% at 50% 100%, var(--falloff));
+}
+.signature {
+  left: calc(100% * 111 / 393);
+  top: calc(100% * 79 / 852);
+  width: calc(100% * 188.502 / 393);
+  height: auto;
+  /* Preserve the PNG's alpha and give it the design's solid white fill. */
+  filter: brightness(0) invert(1);
+}
+.season {
+  position: absolute;
+  inset: 0;
+  transform: translateY(min(0px, calc(100% * 30 / 852 - env(safe-area-inset-bottom, 0px))));
+  color: white;
+  font: 400 12px/1.2 Inter, sans-serif;
+  font-size: clamp(11px, calc(100cqw * 12 / 393), 13px);
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+.season-label {
+  position: absolute;
+  left: calc(100% * 21 / 393);
+  top: calc(100% * 655 / 852);
+  width: calc(100% * 126 / 393);
+  height: calc(100% * 36 / 852);
+  display: grid;
+  place-items: center;
+  border: 1px solid white;
+  border-radius: 200px;
+  white-space: nowrap;
+}
+.season-label span { transform: translate(-.5px, .5px); }
+.steps {
+  position: absolute;
+  top: calc(100% * 691 / 852);
+  left: calc(100% * 16 / 393);
+  width: calc(100% * 361 / 393);
+  height: calc(100% * 37 / 852);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 8fr 14fr 15fr 13fr 16fr;
+  padding-inline: calc(100% * 27.5 / 393);
+  gap: calc(100% * 60 / 306);
+  align-items: center;
+  opacity: .7;
+}
+.steps li { min-width: 0; display: grid; justify-content: center; }
+.track {
+  position: absolute;
+  left: calc(100% * 40 / 393);
+  top: calc(100% * 728 / 852);
+  width: calc(100% * 310 / 393);
+  aspect-ratio: 310 / 16;
+}
+.track img { display: block; width: 100%; height: auto; }
+button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  appearance: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+.draw {
+  z-index: 2;
+  left: calc(100% * 16 / 393);
+  right: calc(100% * 16 / 393);
+  bottom: max(calc(100% * 30 / 852), env(safe-area-inset-bottom, 0px));
+  height: calc(100% * 52 / 852);
+  min-height: min(44px, 9%);
+  padding-right: 1px;
+  border-radius: 100px;
+  border: 1px solid white;
+  color: var(--gray150);
+  font: inherit;
+  font-size: 16px;
+  font-size: clamp(13px, calc(100cqw * 16 / 393), 18px);
+  font-weight: 600;
+  letter-spacing: -.03125em;
+  white-space: nowrap;
+  transition: transform .13s ease-out, background-color .16s ease-out;
+}
+.draw:focus-visible { outline: 2px solid #b1f4ff; outline-offset: 4px; }
+.draw:active { transform: scale(.975); background-color: rgb(255 255 255 / 22%); }
+.playback { z-index: 1; inset: 0; cursor: default; }
+.playback:focus-visible { outline: 2px solid #b1f4ff; outline-offset: -3px; }
+.playback[data-paused] { cursor: pointer; }
+.playback[data-paused]::after {
+  content: "";
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid #eaf8fa70;
+  background: #14263155;
+  backdrop-filter: blur(8px);
+}
+.playback[data-paused]::before {
+  content: "";
+  z-index: 1;
+  border-left: 16px solid white;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  transform: translateX(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw { transition: none; }
+  .draw:active { transform: none; }
+}

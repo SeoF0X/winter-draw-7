@@ -1,0 +1,63 @@
+@font-face {
+  font-family: Italiana;
+  src: url("italiana-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+.home {
+  background: #3d3d3d;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.home-art, .winter-logo, .winter-type {
+  position: absolute;
+  pointer-events: none;
+}
+.home-art {
+  top: 0;
+  right: 0;
+  width: calc(100% * 392 / 393);
+  height: 100%;
+  object-fit: cover;
+}
+/* Frame 2147245856 is the only interactive region on the 393 × 852 artboard. */
+.winter-banner {
+  position: absolute;
+  display: block;
+  left: calc(100% * 16 / 393);
+  top: calc(100% * 292 / 852);
+  width: calc(100% * 362 / 393);
+  height: calc(100% * 104 / 852);
+  border-radius: 14px;
+  border-radius: calc(100cqw * 14 / 393);
+  overflow: hidden;
+  background: #101010;
+  color: white;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+.winter-banner:focus-visible { outline: 3px solid #245d73; outline-offset: 2px; }
+.winter-banner:active { background-color: #1e1e1e; }
+.winter-type {
+  left: calc(100% * 181.5 / 362);
+  top: calc(100% * 53 / 104);
+  transform: translate(-50%, -50%);
+  font: 400 102px/.9 Italiana, serif;
+  font-size: calc(100cqw * 102 / 393);
+  white-space: nowrap;
+  text-align: center;
+  background: linear-gradient(to bottom, #fffc 25.962%, #ffffff4d 49.038%, #fffc 72.596%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  opacity: .15;
+}
+.winter-logo {
+  top: calc(100% * 17 / 104);
+  left: calc(100% * 112 / 362);
+  width: calc(100% * 137.976 / 362);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
